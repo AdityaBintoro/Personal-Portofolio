@@ -1,0 +1,473 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Inter;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Allison;
+  src: url("@fontsource/allison/files/allison-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: Inter, Arial, sans-serif;
+  --font-display: "Inter Tight", Inter, sans-serif;
+  --color-paper: #f8f8f7;
+  --color-ink: #111111;
+}
+
+@layer base {
+  html {
+    --header: clamp(5rem, 6.5vw, 6.5rem);
+    --strip: clamp(5.25rem, 6.8vw, 7.25rem);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    scroll-padding-top: var(--header);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  header {
+    height: var(--header);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 720;
+    letter-spacing: -0.058em;
+  }
+
+  h2 {
+    font-size: clamp(2.75rem, 5.4vw, 5.8rem);
+    line-height: 1.05;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid #888;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    width: min(84%, 78rem);
+    margin-inline: auto;
+  }
+
+  .section-space {
+    padding-block: clamp(5rem, 9vw, 10rem);
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    letter-spacing: -0.095em;
+    font-weight: 880;
+    line-height: 1;
+    transform: skewX(-10deg);
+  }
+
+  .nav-link {
+    position: relative;
+    width: fit-content;
+    font-size: 0.94rem;
+    letter-spacing: -0.02em;
+    color: #505050;
+    font-weight: 500;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -7px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.25s ease;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .nav-link[aria-current],
+  .nav-link:hover {
+    color: var(--color-ink);
+  }
+
+  .nav-link[aria-current] {
+    font-weight: 650;
+  }
+
+  .nav-link[aria-current]::after,
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  [data-reveal="skill"] svg {
+    transition: color 250ms ease;
+  }
+
+  [data-reveal="skill"]:is(:hover, :active) svg {
+    color: var(--brand-color);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    border-radius: 99px;
+    background: var(--color-ink);
+    color: white;
+    font-weight: 550;
+    font-size: 0.95rem;
+    letter-spacing: -0.015em;
+    padding: 1.1rem 1.75rem;
+    transition:
+      background 0.25s,
+      transform 0.25s;
+  }
+
+  .pill:hover {
+    transform: translateY(-3px);
+    background: #333;
+  }
+
+  .hero {
+    --stage: clamp(37rem, 100svh - var(--header) - var(--strip), clamp(40rem, 54vw, 51rem));
+    min-height: var(--stage);
+  }
+
+  .intro {
+    width: 47%;
+    padding-block: 3.25rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(5rem, min(9.75vw, var(--stage) * 0.202), 9.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.064em;
+    font-weight: 760;
+    margin: 0.16em 0 0.21em -0.042em;
+  }
+
+  .intro h1 span {
+    color: #929292;
+  }
+
+  .portrait {
+    --size: min(var(--stage), 57vw);
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    overflow-y: clip;
+    left: 74.5%;
+    bottom: 0;
+    transform: translateX(-50%);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .halo {
+    position: absolute;
+    inset: 14% 5% auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(140deg, #e9e9e8 4%, #d6d6d5 92%);
+  }
+
+  .waves {
+    position: absolute;
+    width: 171.43%;
+    height: 100%;
+    left: -30%;
+    color: #999;
+    opacity: 0.68;
+    mask-image: linear-gradient(90deg, transparent 4%, #000 25%);
+  }
+
+  .sparks {
+    position: absolute;
+    width: 11%;
+    top: 12%;
+    right: 12%;
+  }
+
+  .portrait img {
+    position: absolute;
+    left: 50.7%;
+    top: 8.5%;
+    width: 66%;
+    transform: translateX(-50%);
+  }
+
+  .signature {
+    position: absolute;
+    top: 67%;
+    left: 50%;
+    font-family: Allison, cursive;
+    color: #fff;
+    transform: translate(-50%, -50%) rotate(-9deg);
+    font-size: calc(var(--size) * 0.088);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 69rem) {
+    .shell {
+      width: 88%;
+    }
+    .hero {
+      --stage: clamp(34rem, 100svh - var(--header) - var(--strip), 59vw);
+    }
+    .portrait {
+      --size: min(var(--stage), 59vw);
+      left: 76%;
+    }
+    .intro .pill {
+      padding: 1rem 1.3rem;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    html {
+      --header: 4.5rem;
+      --strip: 4.25rem;
+    }
+    .hero {
+      flex-direction: column;
+    }
+    .logo {
+      font-size: 2rem;
+    }
+    .intro {
+      width: 100%;
+      padding-block: clamp(2rem, 5svh, 3rem) 1rem;
+    }
+    .intro h1 {
+      font-size: clamp(4.5rem, 21vw, 7rem);
+      margin-block: 0.18em 0.26em;
+    }
+    .intro .pill {
+      gap: 0.6rem;
+      font-size: 0.875rem;
+      padding: 0.92rem 1.2rem;
+    }
+    .portrait {
+      --size: min(100vw, 30rem);
+      position: relative;
+      left: auto;
+      transform: none;
+    }
+    .portrait img {
+      top: 5%;
+      width: 69%;
+    }
+    .signature {
+      top: 66%;
+      font-size: calc(var(--size) * 0.096);
+    }
+    .waves {
+      mask-image: none;
+    }
+  }
+
+  @media (max-width: 23rem) {
+    .intro .pill {
+      padding-inline: 0.9rem;
+    }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: var(--from-x, 0) var(--from-y, 32px);
+    scale: var(--from-scale, 1);
+    rotate: var(--from-angle, 0deg);
+  }
+}
+@keyframes draw-in {
+  from {
+    clip-path: inset(-20% 100% -20% -10%);
+  }
+  to {
+    clip-path: inset(-20% -10%);
+  }
+}
+@keyframes zoom-out {
+  from {
+    scale: 1.18;
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 13%;
+  }
+}
+@keyframes progress {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes float {
+  50% {
+    translate: 0 -7px;
+    rotate: 6deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    --ease: cubic-bezier(0.2, 0.85, 0.25, 1);
+    --delay: 0ms;
+  }
+  [data-reveal]:not(.revealed, :focus-within) {
+    opacity: 0;
+  }
+  .revealed:not(.portrait) > *,
+  .portrait.revealed > img {
+    animation: appear 750ms var(--ease) calc(var(--delay) + var(--step, 0ms)) backwards;
+  }
+  .revealed > :nth-child(2) {
+    --step: 90ms;
+  }
+  .revealed > :nth-child(3) {
+    --step: 170ms;
+  }
+  .revealed > :nth-child(4) {
+    --step: 240ms;
+  }
+  .revealed > :nth-child(n + 5) {
+    --step: 300ms;
+  }
+
+  .portrait.revealed > img {
+    --step: 0ms;
+    --from-scale: 0.92;
+    transform-origin: left bottom;
+  }
+  .portrait.revealed .signature {
+    animation: draw-in 850ms var(--ease) 450ms backwards;
+  }
+  [data-reveal="title"] {
+    clip-path: inset(-10% -5% -12%);
+    --from-y: 115%;
+  }
+  [data-reveal="title"] > span,
+  [data-reveal="copy"] > span {
+    display: block;
+  }
+  [data-reveal="copy"] {
+    --from-x: -20px;
+    --from-y: 18px;
+    --delay: 90ms;
+  }
+  [data-reveal="project"] {
+    --from-y: 42px;
+  }
+  [data-reveal="project"].revealed img {
+    animation: zoom-out 1.15s var(--ease) var(--delay) backwards;
+  }
+  @media (min-width: 48rem) {
+    [data-reveal="project"]:nth-child(2) {
+      --delay: 120ms;
+    }
+    [data-reveal="project"]:nth-child(3) {
+      --delay: 240ms;
+    }
+  }
+  [data-reveal="skill"] {
+    --from-y: 20px;
+  }
+  [data-reveal="skill"] svg {
+    --from-scale: 0.45;
+    --from-angle: -25deg;
+  }
+  @media (width < 40rem) {
+    [data-reveal="skill"]:nth-child(even) {
+      --delay: 80ms;
+    }
+  }
+  @media (width >= 40rem) {
+    [data-reveal="skill"]:nth-child(3n + 2) {
+      --delay: 80ms;
+    }
+    [data-reveal="skill"]:nth-child(3n + 3) {
+      --delay: 160ms;
+    }
+  }
+  [data-reveal]:focus-visible > *,
+  [data-reveal] > :focus-visible {
+    animation: none;
+  }
+  dialog[open] {
+    animation: appear 0.25s ease-out backwards;
+  }
+  .sparks {
+    animation: float 5s ease-in-out infinite;
+  }
+  .marquee {
+    animation: roll 54s infinite linear;
+  }
+  .marquee:hover {
+    animation-play-state: paused;
+  }
+  @supports (animation-timeline: scroll()) {
+    header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--color-ink);
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+    .portrait .waves,
+    .portrait .halo {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 95vh;
+    }
+    .portrait .waves {
+      animation-range: 0 50vh;
+    }
+  }
+}

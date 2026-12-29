@@ -1,0 +1,12 @@
+{
+  "title": "Aditya Bintoro — Full Stack Developer",
+  "language": "id",
+  "description": "Portofolio Aditya Bintoro, mahasiswa Ilmu Komputer di Universitas Cakrawala. Jelajahi project, keahlian, dan kontak saya.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
