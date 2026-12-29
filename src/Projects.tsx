@@ -11,6 +11,10 @@ const screenshots = import.meta.glob<string>("./screenshots/*/*.{webp,png,jpg,jp
   import: "default",
 });
 
+function publicAssetUrl(fileName: string) {
+  return `${import.meta.env.BASE_URL}${fileName}`;
+}
+
 type ProjectCopy = {
   name: string;
   category: string;
@@ -322,7 +326,11 @@ function ProjectDetail({
             )}
           </div>
         ) : (
-          <img className="h-52 w-full object-cover sm:h-64" src={`/${data.id}.webp`} alt="" />
+          <img
+            className="h-52 w-full object-cover sm:h-64"
+            src={publicAssetUrl(`${data.id}.webp`)}
+            alt=""
+          />
         )}
         <div className="p-5 sm:p-6 sm:pb-8">
           <h3
@@ -383,7 +391,7 @@ export default function Projects() {
               <div className="aspect-[1.92] overflow-hidden rounded-xl bg-neutral-200">
                 <img
                   className="size-full object-cover transition duration-700 group-hover:scale-[1.025]"
-                  src={project.images[0] ?? `/${project.id}.webp`}
+                  src={project.images[0] ?? publicAssetUrl(`${project.id}.webp`)}
                   loading="lazy"
                   alt={project.copy[language].captions?.[0] ?? ""}
                 />

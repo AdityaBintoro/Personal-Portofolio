@@ -222,7 +222,13 @@ function Portrait() {
       <svg aria-hidden="true" className="sparks" viewBox="0 0 94 96" fill="currentColor">
         <path d="M36 13Q39 47 70 50Q39 53 36 88Q33 53 2 50Q33 47 36 13ZM74 0Q75 18 92 20Q75 22 74 40Q72 22 56 20Q72 18 74 0Z" />
       </svg>
-      <img src="/aditya.webp" fetchPriority="high" width={692} height={1058} alt="Aditya Bintoro" />
+      <img
+        src={`${import.meta.env.BASE_URL}aditya.webp`}
+        fetchPriority="high"
+        width={692}
+        height={1058}
+        alt="Aditya Bintoro"
+      />
       <span className="signature" aria-hidden="true">
         Aditya Bintoro
       </span>
