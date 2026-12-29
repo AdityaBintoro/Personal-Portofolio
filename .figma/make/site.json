@@ -3,7 +3,7 @@
   "language": "id",
   "description": "Portofolio Aditya Bintoro, mahasiswa Ilmu Komputer di Universitas Cakrawala. Jelajahi project, keahlian, dan kontak saya.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
